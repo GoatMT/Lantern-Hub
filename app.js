@@ -1,6 +1,39 @@
 const year = document.querySelector("#year");
 if (year) year.textContent = new Date().getFullYear();
 
+const siteHeader = document.querySelector(".site-header");
+const navToggle = document.querySelector(".nav-toggle");
+const primaryNavigation = document.querySelector("#primary-navigation");
+
+if (siteHeader && navToggle && primaryNavigation) {
+  document.documentElement.classList.add("has-menu-toggle");
+
+  const closeMenu = () => {
+    siteHeader.classList.remove("is-nav-open");
+    navToggle.setAttribute("aria-expanded", "false");
+  };
+
+  navToggle.addEventListener("click", () => {
+    const isOpen = navToggle.getAttribute("aria-expanded") === "true";
+    siteHeader.classList.toggle("is-nav-open", !isOpen);
+    navToggle.setAttribute("aria-expanded", String(!isOpen));
+  });
+
+  primaryNavigation.addEventListener("click", (event) => {
+    if (event.target.closest("a")) closeMenu();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || navToggle.getAttribute("aria-expanded") !== "true") return;
+    closeMenu();
+    navToggle.focus();
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 720) closeMenu();
+  });
+}
+
 const navLinks = [...document.querySelectorAll('.main-nav a[href^="#"]')];
 const navTargets = navLinks
   .map((link) => document.querySelector(link.hash))
