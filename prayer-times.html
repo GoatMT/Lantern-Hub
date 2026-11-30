@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#061b13">
+    <meta name="description" content="Daily Toronto prayer times and Flemingdon Musalla timetable links.">
+    <title>Prayer Times | Lantern Hub</title>
+    <link rel="icon" href="assets/lantern-hub-logo.png" type="image/png">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body class="subpage">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <a class="brand" href="index.html#top" aria-label="Lantern Hub home">
+        <span class="brand-mark"><img src="assets/lantern-hub-logo.png" alt=""></span>
+        <span class="brand-name">LANTERN <b>HUB</b></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span>Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+      <nav class="main-nav" id="primary-navigation" aria-label="Main navigation">
+        <a href="index.html#academy">Start here</a>
+        <a href="index.html#league">Main site</a>
+        <a href="index.html#games">Games</a>
+        <a href="donations.html">Donations</a>
+        <a href="live-listening.html">Live Listening</a>
+        <a href="prayer-times.html" aria-current="page">Prayer Times</a>
+        <a href="madrasa.html">Madrasa</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="header-link" href="https://lanternofknowledgeacademy.ca/" target="_blank" rel="noopener noreferrer">
+        <span>Academy timetable</span><span aria-hidden="true">↗</span>
+      </a>
+    </header>
+
+    <main id="main" class="info-main">
+      <section class="info-hero prayer-hero" aria-labelledby="prayer-title">
+        <div class="info-orbit" aria-hidden="true"></div>
+        <div class="info-heading" data-reveal>
+          <p class="eyebrow"><span class="live-dot"></span> FLEMINGDON · TORONTO</p>
+          <h1 id="prayer-title">Prayer <span>Times.</span></h1>
+          <p class="info-lead">Today’s prayer schedule for Toronto, refreshed for the current day.</p>
+        </div>
+
+        <section class="prayer-panel" aria-label="Daily calculated prayer schedule" data-reveal>
+          <div class="prayer-panel-head">
+            <div>
+              <p class="eyebrow section-kicker">TODAY IN TORONTO</p>
+              <h2 id="prayer-date">Loading today’s date…</h2>
+            </div>
+            <button class="button button-soft refresh-times" id="refresh-times" type="button"><span aria-hidden="true">↻</span> Refresh times</button>
+          </div>
+          <div class="prayer-grid" id="prayer-times-grid" aria-live="polite">
+            <article class="prayer-time"><span>Fajr</span><strong data-prayer="Fajr">—</strong></article>
+            <article class="prayer-time sunrise-time"><span>Sunrise</span><strong data-prayer="Sunrise">—</strong></article>
+            <article class="prayer-time"><span>Dhuhr</span><strong data-prayer="Dhuhr">—</strong></article>
+            <article class="prayer-time"><span>Asr</span><strong data-prayer="Asr">—</strong></article>
+            <article class="prayer-time"><span>Maghrib</span><strong data-prayer="Maghrib">—</strong></article>
+            <article class="prayer-time"><span>Isha</span><strong data-prayer="Isha">—</strong></article>
+          </div>
+          <p class="prayer-status" id="prayer-status" role="status">Loading the daily schedule…</p>
+          <p class="prayer-disclaimer">Calculated start times use the ISNA method with Hanafi Asr. They may differ from the Musalla’s published adhan and iqama timetable.</p>
+          <p class="prayer-credit">Daily calculation by <a href="https://aladhan.com/prayer-times-api" target="_blank" rel="noopener noreferrer">AlAdhan Prayer Times API</a>.</p>
+        </section>
+
+        <section class="mosque-schedule" aria-labelledby="mosque-schedule-title" data-reveal>
+          <div class="mosque-schedule-copy">
+            <p class="eyebrow section-kicker">FLEMINGDON MUSALLA</p>
+            <h2 id="mosque-schedule-title">The mosque’s published schedule</h2>
+            <p>The Academy homepage publishes its Begins, Adhan, and Iqama columns, along with the Jumu’ah schedule. Check there for the Musalla’s current congregation times.</p>
+          </div>
+          <div class="mosque-schedule-actions">
+            <a class="button button-gold" href="https://lanternofknowledgeacademy.ca/" target="_blank" rel="noopener noreferrer">View today’s Musalla timetable <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="https://lanternofknowledgeacademy.ca/jumuah-prayer/" target="_blank" rel="noopener noreferrer">Jumu’ah khutbah times <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+      </section>
+
+      <section class="info-bottom section-wrap" aria-label="More Lantern links">
+        <p class="eyebrow section-kicker">LEARN MORE ABOUT LANTERN OF KNOWLEDGE ACADEMY</p>
+        <a class="text-link" href="madrasa.html">Explore Madrasa classes <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="index.html#top">LANTERN <b>HUB</b></a>
+      <p>A shared home for Lantern games, sport, and community.</p>
+      <div class="footer-links">
+        <a href="index.html#academy">Start here</a>
+        <a href="index.html#league">Main site</a>
+        <a href="index.html#games">Games</a>
+        <a href="donations.html">Donations</a>
+        <a href="live-listening.html">Live Listening</a>
+        <a href="prayer-times.html" aria-current="page">Prayer Times</a>
+        <a href="madrasa.html">Madrasa</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <span class="copyright">© <span id="year">2026</span> Lantern Hub</span>
+    </footer>
+  </body>
+</html>

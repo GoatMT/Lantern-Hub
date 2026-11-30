@@ -30,7 +30,7 @@ if (siteHeader && navToggle && primaryNavigation) {
   });
 
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 720) closeMenu();
+    if (window.innerWidth > 1120) closeMenu();
   });
 }
 
@@ -74,4 +74,85 @@ if ("IntersectionObserver" in window && navTargets.length) {
   }, { rootMargin: "-25% 0px -65% 0px" });
 
   navTargets.forEach((target) => sectionObserver.observe(target));
+}
+
+const prayerTimesGrid = document.querySelector("#prayer-times-grid");
+if (prayerTimesGrid) {
+  const prayerDate = document.querySelector("#prayer-date");
+  const prayerStatus = document.querySelector("#prayer-status");
+  const refreshButton = document.querySelector("#refresh-times");
+  const torontoTimeZone = "America/Toronto";
+  const prayerNames = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"];
+  let loadedPrayerDate = "";
+
+  function getTorontoPrayerDate(date = new Date()) {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: torontoTimeZone,
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+    }).formatToParts(date);
+    const part = (type) => parts.find((item) => item.type === type)?.value ?? "";
+    return {
+      apiDate: `${part("day")}-${part("month")}-${part("year")}`,
+      label: new Intl.DateTimeFormat("en-CA", {
+        timeZone: torontoTimeZone,
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+      }).format(date),
+    };
+  }
+
+  function formatPrayerTime(value) {
+    const match = String(value ?? "").match(/(\d{1,2}):(\d{2})/);
+    if (!match) return "—";
+    return new Intl.DateTimeFormat("en-CA", {
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+      timeZone: "UTC",
+    }).format(new Date(Date.UTC(2000, 0, 1, Number(match[1]), Number(match[2]))));
+  }
+
+  async function loadPrayerTimes() {
+    const current = getTorontoPrayerDate();
+    loadedPrayerDate = current.apiDate;
+    prayerDate.textContent = current.label;
+    prayerStatus.textContent = "Loading the daily schedule…";
+    refreshButton.disabled = true;
+
+    const query = new URLSearchParams({
+      city: "Toronto",
+      country: "Canada",
+      method: "2",
+      school: "1",
+      timezonestring: torontoTimeZone,
+    });
+
+    try {
+      const response = await fetch(`https://api.aladhan.com/v1/timingsByCity/${current.apiDate}?${query}`, { cache: "no-store" });
+      if (!response.ok) throw new Error(`Prayer-time service returned ${response.status}`);
+      const result = await response.json();
+      const timings = result?.data?.timings;
+      if (!timings || prayerNames.some((name) => !timings[name])) throw new Error("The daily timetable is unavailable");
+
+      for (const name of prayerNames) {
+        const time = prayerTimesGrid.querySelector(`[data-prayer="${name}"]`);
+        if (time) time.textContent = formatPrayerTime(timings[name]);
+      }
+      prayerStatus.textContent = `Schedule refreshed for ${current.label}.`;
+    } catch {
+      prayerStatus.textContent = "The daily calculation is unavailable right now. Use the Academy timetable below for the Musalla’s published schedule.";
+    } finally {
+      refreshButton.disabled = false;
+    }
+  }
+
+  refreshButton?.addEventListener("click", loadPrayerTimes);
+  loadPrayerTimes();
+  window.setInterval(() => {
+    if (getTorontoPrayerDate().apiDate !== loadedPrayerDate) loadPrayerTimes();
+  }, 60_000);
 }
