@@ -7,20 +7,28 @@ const primaryNavigation = document.querySelector("#primary-navigation");
 
 if (siteHeader && navToggle && primaryNavigation) {
   document.documentElement.classList.add("has-menu-toggle");
+  const menuLabel = navToggle.querySelector("[data-menu-label]");
 
-  const closeMenu = () => {
-    siteHeader.classList.remove("is-nav-open");
-    navToggle.setAttribute("aria-expanded", "false");
+  const setMenuOpen = (open) => {
+    siteHeader.classList.toggle("is-nav-open", open);
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    if (menuLabel) menuLabel.textContent = open ? "Close" : "Menu";
   };
+
+  const closeMenu = () => setMenuOpen(false);
 
   navToggle.addEventListener("click", () => {
     const isOpen = navToggle.getAttribute("aria-expanded") === "true";
-    siteHeader.classList.toggle("is-nav-open", !isOpen);
-    navToggle.setAttribute("aria-expanded", String(!isOpen));
+    setMenuOpen(!isOpen);
   });
 
   primaryNavigation.addEventListener("click", (event) => {
     if (event.target.closest("a")) closeMenu();
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!siteHeader.contains(event.target)) closeMenu();
   });
 
   document.addEventListener("keydown", (event) => {
@@ -81,6 +89,8 @@ if (prayerTimesGrid) {
   const prayerDate = document.querySelector("#prayer-date");
   const prayerStatus = document.querySelector("#prayer-status");
   const refreshButton = document.querySelector("#refresh-times");
+  const refreshLabel = refreshButton?.querySelector("[data-refresh-label]");
+  const refreshButtonText = refreshLabel?.textContent ?? "Refresh times";
   const torontoTimeZone = "America/Toronto";
   const prayerNames = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"];
   let loadedPrayerDate = "";
@@ -122,6 +132,9 @@ if (prayerTimesGrid) {
     prayerDate.textContent = current.label;
     prayerStatus.textContent = "Loading the daily schedule…";
     refreshButton.disabled = true;
+    refreshButton.setAttribute("aria-busy", "true");
+    if (refreshLabel) refreshLabel.textContent = "Refreshing…";
+    prayerTimesGrid.setAttribute("aria-busy", "true");
 
     const query = new URLSearchParams({
       city: "Toronto",
@@ -147,6 +160,9 @@ if (prayerTimesGrid) {
       prayerStatus.textContent = "The daily calculation is unavailable right now. Use the Academy timetable below for the Musalla’s published schedule.";
     } finally {
       refreshButton.disabled = false;
+      refreshButton.removeAttribute("aria-busy");
+      if (refreshLabel) refreshLabel.textContent = refreshButtonText;
+      prayerTimesGrid.setAttribute("aria-busy", "false");
     }
   }
 
