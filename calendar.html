@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#061b13">
+    <meta name="description" content="Browse Lantern of Knowledge Academy and Lantern Soccer League community events, programmes and recordings by month and year.">
+    <title>Community Calendar | Lantern Hub</title>
+    <link rel="icon" href="assets/lantern-academy-mark.png" type="image/png">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+    <script src="calendar.js" defer></script>
+  </head>
+  <body class="subpage calendar-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="index.html#top" aria-label="Lantern Hub home">
+        <span class="brand-mark"><img src="assets/lantern-academy-mark.png" alt=""></span>
+        <span class="brand-name">Lantern <b>Hub</b></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">
+        <span data-menu-label>Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+      <nav class="main-nav" id="primary-navigation" aria-label="Main navigation">
+        <a href="index.html#academy">Start here</a>
+        <a href="index.html#league">Main site</a>
+        <a href="index.html#games">Games</a>
+        <a href="calendar.html" aria-current="page">Calendar</a>
+        <details class="nav-more">
+          <summary>More <span aria-hidden="true">⌄</span></summary>
+          <div class="nav-more-panel">
+            <a href="donations.html">Donations</a>
+            <a href="live-listening.html">Live Listening</a>
+            <a href="prayer-times.html">Prayer Times</a>
+            <a href="madrasa.html">Madrasa</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="https://forms.gle/xDQx7LvTrSD2cnSy8" target="_blank" rel="noopener noreferrer">Alim registration ↗</a>
+            <a href="https://www.instagram.com/lok.academy/" target="_blank" rel="noopener noreferrer">Academy Instagram ↗</a>
+          </div>
+        </details>
+      </nav>
+      <a class="header-link" href="#calendar-view"><span>View calendar</span><span aria-hidden="true">↓</span></a>
+    </header>
+
+    <main id="main" class="calendar-main">
+      <section class="calendar-hero" aria-labelledby="calendar-title">
+        <div class="info-orbit" aria-hidden="true"></div>
+        <div class="calendar-heading" data-reveal>
+          <p class="eyebrow"><span class="live-dot"></span> ACADEMY · MUSALLA · LSL</p>
+          <h1 id="calendar-title">Community<br><span>calendar.</span></h1>
+          <p class="info-lead">Find Academy programmes, community gatherings, Lantern Soccer League events and listening recordings.</p>
+        </div>
+        <section class="calendar-shell" id="calendar-view" aria-label="Monthly community calendar">
+          <div class="calendar-toolbar">
+            <button class="calendar-arrow" type="button" id="calendar-previous" aria-label="Go to previous month"><span aria-hidden="true">←</span><span class="arrow-word">Previous</span></button>
+            <div class="calendar-current-month"><p class="eyebrow section-kicker">BROWSE MONTH</p><h2 id="calendar-month-label" aria-live="polite">Loading calendar…</h2></div>
+            <label class="calendar-year-picker">Year
+              <select id="calendar-year" aria-label="Choose calendar year"></select>
+            </label>
+            <button class="calendar-arrow" type="button" id="calendar-next" aria-label="Go to next month"><span class="arrow-word">Next</span><span aria-hidden="true">→</span></button>
+          </div>
+          <div class="calendar-layout">
+            <div class="month-board">
+              <div class="weekday-row" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+              <div class="month-grid" id="calendar-grid" aria-label="Calendar dates"></div>
+              <div class="calendar-legend"><span><i class="legend-dot"></i> Events and programme days</span><span><i class="legend-outline"></i> Selected date</span></div>
+            </div>
+            <aside class="selected-day-panel" aria-labelledby="selected-date-label">
+              <p class="eyebrow section-kicker">SELECTED DAY</p>
+              <h3 id="selected-date-label">Choose a date</h3>
+              <div id="selected-day-events" class="selected-day-events" aria-live="polite"></div>
+            </aside>
+          </div>
+          <section class="month-agenda" aria-labelledby="month-agenda-title">
+            <div class="agenda-heading"><div><p class="eyebrow section-kicker">THIS MONTH</p><h3 id="month-agenda-title">Monthly agenda</h3></div><p id="agenda-count" class="agenda-count"></p></div>
+            <div id="calendar-agenda" class="calendar-agenda" aria-live="polite"></div>
+          </section>
+        </section>
+      </section>
+
+      <section class="calendar-schedules section-wrap" aria-labelledby="weekly-programmes-title">
+        <div class="section-heading" data-reveal>
+          <div><p class="eyebrow section-kicker">REGULAR PROGRAMMES</p><h2 id="weekly-programmes-title">Weekly learning<br><span>at Lantern.</span></h2></div>
+          <p class="section-intro">These are the schedules published by the Academy. Contact them to confirm current enrolment and dates.</p>
+        </div>
+        <div class="weekly-programme-grid">
+          <article class="weekly-programme" data-reveal><p class="program-number">01</p><p class="eyebrow">HIFZ</p><h3>Full Time Hifz</h3><p>Ages 10 and up. Hifz memorisation, Fiqh, Tajweed and weekly Tarbiyah.</p><dl><div><dt>Schedule</dt><dd>Monday–Friday · 9 AM–2:30 AM*</dd></div><div><dt>Fee</dt><dd>$200 per month</dd></div></dl><a href="madrasa.html#full-time-hifz">Programme details <span aria-hidden="true">→</span></a></article>
+          <article class="weekly-programme" data-reveal><p class="program-number">02</p><p class="eyebrow">HIFZ</p><h3>Part Time Hifz</h3><p>Ages 10 and up. Hifz memorisation, Fiqh, Tajweed and weekly Tarbiyah.</p><dl><div><dt>Schedule</dt><dd>Monday–Friday · 4:30–7 PM</dd></div><div><dt>Fee</dt><dd>$75 per month</dd></div></dl><a href="madrasa.html#part-time-hifz">Programme details <span aria-hidden="true">→</span></a></article>
+          <article class="weekly-programme" data-reveal><p class="program-number">03</p><p class="eyebrow">ISLAMIC STUDIES</p><h3>Evening Maktab</h3><p>Ages 5–13. Arabic reading, Qur’an with Tajweed, Seerah, Fiqh, duas and Muslim manners.</p><dl><div><dt>Schedule</dt><dd>5:30–7:30 PM</dd></div><div><dt>Fee</dt><dd>$60 monthly without transport · $90 with transport</dd></div></dl><a href="madrasa.html#evening-maktab">Programme details <span aria-hidden="true">→</span></a></article>
+          <article class="weekly-programme alim-programme" data-reveal><p class="program-number">04</p><p class="eyebrow">PART TIME ALIM</p><h3>Advanced Islamic studies</h3><p>Boys ages 14+. The poster describes a structured programme for students in high school.</p><dl><div><dt>Schedule</dt><dd>Monday–Thursday · 7:30–10 PM</dd></div><div><dt>Location</dt><dd>Lantern of Knowledge Academy</dd></div></dl><a href="https://forms.gle/xDQx7LvTrSD2cnSy8" target="_blank" rel="noopener noreferrer">Alim registration form <span aria-hidden="true">↗</span></a></article>
+        </div>
+        <p class="schedule-footnote">* The Academy’s Madrasa page currently lists the Full Time Hifz end time as “2:30 AM”. Confirm the correct time with the Academy. Sisters’ “Reflections from the Quran” and “Guided Hearts – Sisters’ Study” are also listed on its homepage without dates or times.</p>
+      </section>
+      <section class="calendar-source-note section-wrap"><p>Calendar entries are based on dated Academy Instagram posters and user-provided recordings. Archived dates remain available for reference; check the <a href="https://www.instagram.com/lok.academy/" target="_blank" rel="noopener noreferrer">Academy Instagram</a> and <a href="https://lanternofknowledgeacademy.ca/" target="_blank" rel="noopener noreferrer">official website</a> for current updates.</p></section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-signature"><a class="footer-brand" href="index.html#top"><img src="assets/lantern-academy-mark.png" alt=""><span>Lantern <b>Hub</b></span></a><p>Learning, sport and community in Flemingdon Park.</p></div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html#academy">Start here</a><a href="index.html#league">Main site</a><a href="index.html#games">Games</a><a href="calendar.html" aria-current="page">Calendar</a><a href="donations.html">Donations</a><a href="live-listening.html">Live Listening</a><a href="prayer-times.html">Prayer Times</a><a href="madrasa.html">Madrasa</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://www.instagram.com/lok.academy/" target="_blank" rel="noopener noreferrer">LOK Instagram ↗</a><a href="https://www.instagram.com/lanternsoccerleague/" target="_blank" rel="noopener noreferrer">LSL Instagram ↗</a><a href="https://lanternofknowledgeacademy.ca/" target="_blank" rel="noopener noreferrer">Academy website ↗</a>
+    <a href="https://forms.gle/xDQx7LvTrSD2cnSy8" target="_blank" rel="noopener noreferrer">Alim registration ↗</a>
+      </nav>
+      <span class="copyright">© <span id="year">2026</span> Lantern Hub</span>
+    </footer>
+  </body>
+</html>

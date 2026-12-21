@@ -5,6 +5,17 @@ const siteHeader = document.querySelector(".site-header");
 const navToggle = document.querySelector(".nav-toggle");
 const primaryNavigation = document.querySelector("#primary-navigation");
 
+const currentPageName = window.location.pathname.split("/").filter(Boolean).at(-1) || "index.html";
+document.querySelectorAll(".main-nav a, .footer-links a").forEach((link) => {
+  let target;
+  try { target = new URL(link.href, window.location.href); } catch { return; }
+  if (target.origin !== window.location.origin || target.pathname.split("/").filter(Boolean).at(-1) !== currentPageName) return;
+  if (target.hash && currentPageName === "index.html") return;
+  link.setAttribute("aria-current", "page");
+  const moreMenu = link.closest(".nav-more");
+  if (moreMenu) moreMenu.classList.add("has-current-page");
+});
+
 if (siteHeader && navToggle && primaryNavigation) {
   document.documentElement.classList.add("has-menu-toggle");
   const menuLabel = navToggle.querySelector("[data-menu-label]");
