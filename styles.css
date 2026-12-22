@@ -885,3 +885,29 @@ body { font-size: 16px; font-family: ui-sans-serif, system-ui, -apple-system, Bl
 @media (prefers-reduced-motion: reduce) {
   .calendar-arrow, .calendar-day, .agenda-item, .community-service, .academy-post { transition: none; }
 }
+
+/* Alignment pass: keep content off the viewport edges and balance the page tops. */
+.hero { min-height: min(850px, max(620px, calc(100svh - 76px))); padding-top: 4.7rem; }
+.info-hero { min-height: calc(100svh - 76px); padding-top: 4.8rem; }
+.prayer-hero { min-height: 0; padding-top: 4.8rem; }
+.madrasa-hero { min-height: 0; padding-top: 4.8rem; }
+.about-hero { min-height: 430px; padding-top: 4.8rem; }
+.contact-hero { padding-top: 4.8rem; }
+.alim-feature {
+  width: min(calc(100% - 2 * var(--page-gutter)), 980px);
+  max-width: 980px;
+  margin: 2rem auto 0;
+  padding: clamp(1rem, 3vw, 1.8rem);
+}
+.alim-poster { width: min(100%, 270px); }
+@media (max-width: 1050px) {
+  .program-card:last-child { width: min(100%, calc((100% - 1rem) / 2)); justify-self: center; }
+}
+@media (max-width: 720px) {
+  .hero { min-height: auto; padding-top: 3rem; }
+  .info-hero, .prayer-hero, .madrasa-hero { min-height: 0; padding-top: 3.3rem; }
+  .about-hero { min-height: 0; padding-top: 3.3rem; }
+  .contact-hero { padding-top: 3.3rem; }
+  .program-card:last-child { width: auto; }
+  .alim-poster { width: min(76%, 270px); }
+}
